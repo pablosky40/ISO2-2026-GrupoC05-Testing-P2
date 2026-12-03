@@ -12,6 +12,13 @@ import java.math.BigDecimal;
  */
 public final class Estudiante {
 
+    /** Nota media máxima. */
+    public static final BigDecimal NOTA_MAXIMA = new BigDecimal("10");
+    /** Número máximo de decimales de la nota media. */
+    public static final int DECIMALES_NOTA = 2;
+    /** Grado de discapacidad máximo (%). */
+    public static final int GRADO_DISCAPACIDAD_MAXIMO = 100;
+
     private final BigDecimal notaMedia;
     private final BigDecimal rentaFamiliar;
     private final BigDecimal distanciaKm;
@@ -30,13 +37,47 @@ public final class Estudiante {
      */
     public Estudiante(BigDecimal notaMedia, BigDecimal rentaFamiliar, BigDecimal distanciaKm,
                       int gradoDiscapacidad, int numeroHermanos) throws DatosEstudianteInvalidosException {
-        // PENDIENTE (Pablo M., dominio): validar cada dato según la sección «Decisiones» del README
-        // y lanzar DatosEstudianteInvalidosException con el campo que falla.
+        validarNotaMedia(notaMedia);
+        validarNoNegativo("rentaFamiliar", "La renta familiar", rentaFamiliar);
+        validarNoNegativo("distanciaKm", "La distancia al campus", distanciaKm);
+        if (gradoDiscapacidad < 0 || gradoDiscapacidad > GRADO_DISCAPACIDAD_MAXIMO) {
+            throw new DatosEstudianteInvalidosException("gradoDiscapacidad",
+                    "El grado de discapacidad tiene que estar entre 0 y 100 (se ha recibido " + gradoDiscapacidad + ")");
+        }
+        if (numeroHermanos < 0) {
+            throw new DatosEstudianteInvalidosException("numeroHermanos",
+                    "El número de hermanos no puede ser negativo (se ha recibido " + numeroHermanos + ")");
+        }
         this.notaMedia = notaMedia;
         this.rentaFamiliar = rentaFamiliar;
         this.distanciaKm = distanciaKm;
         this.gradoDiscapacidad = gradoDiscapacidad;
         this.numeroHermanos = numeroHermanos;
+    }
+
+    private static void validarNotaMedia(BigDecimal notaMedia) throws DatosEstudianteInvalidosException {
+        if (notaMedia == null) {
+            throw new DatosEstudianteInvalidosException("notaMedia", "La nota media no puede estar vacía");
+        }
+        if (notaMedia.signum() < 0 || notaMedia.compareTo(NOTA_MAXIMA) > 0) {
+            throw new DatosEstudianteInvalidosException("notaMedia",
+                    "La nota media tiene que estar entre 0 y 10 (se ha recibido " + notaMedia.toPlainString() + ")");
+        }
+        if (notaMedia.stripTrailingZeros().scale() > DECIMALES_NOTA) {
+            throw new DatosEstudianteInvalidosException("notaMedia",
+                    "La nota media admite como máximo dos decimales (se ha recibido " + notaMedia.toPlainString() + ")");
+        }
+    }
+
+    private static void validarNoNegativo(String campo, String descripcion, BigDecimal valor)
+            throws DatosEstudianteInvalidosException {
+        if (valor == null) {
+            throw new DatosEstudianteInvalidosException(campo, descripcion + " no puede estar vacía");
+        }
+        if (valor.signum() < 0) {
+            throw new DatosEstudianteInvalidosException(campo,
+                    descripcion + " no puede ser negativa (se ha recibido " + valor.toPlainString() + ")");
+        }
     }
 
     /** @return nota media */
