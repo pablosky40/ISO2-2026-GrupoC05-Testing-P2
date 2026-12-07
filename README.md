@@ -104,7 +104,7 @@ Principios SOLID aplicados:
 
 ## Decisiones
 
-> **Propuesta del paso 1, pendiente de que la confirme Pablo Menchén** al implementar el dominio. Si cambia alguna, se actualiza aquí antes de publicar la `v1.0.0`, porque la pareja del paso 2 diseña los casos a partir de esta sección.
+> Decisiones del paso 1 (Pablo Menchén y Pablo Santillana). Son las que sigue el código de la `v1.0.0`; la pareja del paso 2 diseña los casos de prueba a partir de esta sección.
 
 El enunciado dice que no debería haber ambigüedades y que, si las hay, se escriban las suposiciones. Estas son las que hemos encontrado y lo que se ha decidido:
 

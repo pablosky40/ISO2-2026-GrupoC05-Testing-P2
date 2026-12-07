@@ -22,7 +22,7 @@ Problema 2 (ET.02.03): decidir la beca más adecuada para un estudiante universi
 - [README](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2#readme): compilación, ejecución, clase y método que hay que probar, y decisiones de diseño.
 - [Enunciado (PDF)](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/blob/develop/docs/Enunciado_T2_ESP_2026-27v1.1.pdf)
 - [Informes de pruebas](Informes-de-pruebas)
-- Versión publicada: `v1.0.0` *(pendiente)*
+- Versión publicada: `v1.0.0`
 
 ## Qué hay que probar
 
