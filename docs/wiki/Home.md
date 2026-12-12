@@ -25,7 +25,7 @@ Si un estudiante cumple varias, se le da la de mayor prestación (Excelencia > R
 |------|------------|--------|
 | 1 | Código Maven en `develop` → `main` (PR [#1](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/pull/1), [#2](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/pull/2) y [#3](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/pull/3)) | ✅ Hecho |
 | 2 | [`ISO2-2026-GrupoC05-Testing-P2.pdf`](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/wiki/ISO2-2026-GrupoC05-Testing-P2.pdf) (diseño de los casos de prueba) | ✅ Hecho |
-| 3 | Pruebas JUnit en la rama `hotfix/paso3-pruebas` (versión `1.0.1`) y [Informes de pruebas](Informes-de-pruebas): 195 pruebas, 0 fallos, 100 % de cobertura | ✅ Hecho (Óscar y Carla) |
+| 3 | Pruebas JUnit en la rama `hotfix/paso3-pruebas` (versión `1.0.1`, PR [#4](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/pull/4) y [#5](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/pull/5)) y [Informes de pruebas](Informes-de-pruebas): 203 pruebas, 0 fallos, 100 % de cobertura | Hecho (Óscar y Carla; PR pendientes de fusionar) |
 
 ## Enlaces
 
@@ -37,7 +37,7 @@ Si un estudiante cumple varias, se le da la de mayor prestación (Excelencia > R
 
 ## Ramas y versiones
 
-- `main`: versiones publicadas. Versión **1.0.0** (`pom.xml` en `1.0.0`, PR #3).
+- `main`: versiones publicadas. Versión **1.0.0** (`pom.xml` en `1.0.0`, PR #3); pasa a **1.0.1** cuando se fusione el PR [#4](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/pull/4) con las pruebas del paso 3.
 - `develop`: integración del código.
 - `feature/…`: cada cambio entra en `develop` mediante pull request.
 - `hotfix/paso3-pruebas`: la ha usado la pareja del paso 3 para añadir las pruebas. Sale de `main` y se integra en `main` y en `develop` (git flow). Sube la versión a **1.0.1**.
@@ -56,4 +56,4 @@ Para el paso 3 recomendamos programar **Each Use (EU-01 a EU-22)** y el **conjun
 
 ## Implementación de las pruebas (paso 3)
 
-Hecho (Óscar y Carla) en la rama `hotfix/paso3-pruebas`: 195 pruebas JUnit (Each Use, MC/DC, cobertura de decisiones, pairwise y consola), todas en verde, con el 100 % de cobertura de instrucciones, ramas y líneas. Los resultados de Surefire y JaCoCo están en [Informes de pruebas](Informes-de-pruebas).
+Hecho (Óscar y Carla) en la rama `hotfix/paso3-pruebas`: 203 pruebas JUnit (Each Use, MC/DC, cobertura de decisiones, pairwise y consola), todas en verde, con el 100 % de cobertura de instrucciones, ramas y líneas. Los resultados de Surefire y JaCoCo están en [Informes de pruebas](Informes-de-pruebas).

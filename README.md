@@ -18,7 +18,7 @@ Problema 2 (ET.02.03) del segundo trabajo de Ingeniería del Software II (curso 
 
 ## Ramas
 
-- `main`: versiones publicadas (etiqueta `v1.0.0`; la `1.0.1` añade las pruebas del paso 3).
+- `main`: versiones publicadas (la `1.0.0` del paso 1, PR #3; la `1.0.1` añade las pruebas del paso 3).
 - `develop`: integración del código.
 - `feature/…`: cada cambio se hace en una rama `feature/…` y entra en `develop` mediante pull request.
 - `hotfix/…`: la pareja del paso 3 añade las pruebas en `hotfix/paso3-pruebas`, que sale de `main` y se integra en `main` y en `develop`.
@@ -104,7 +104,7 @@ Principios SOLID aplicados:
 
 ## Decisiones
 
-> Decisiones del paso 1 (Pablo Menchén y Pablo Santillana). Son las que sigue el código de la `v1.0.0`; la pareja del paso 2 diseña los casos de prueba a partir de esta sección.
+> Decisiones del paso 1 (Pablo Menchén y Pablo Santillana). Son las que sigue el código de la versión `1.0.0`; la pareja del paso 2 diseña los casos de prueba a partir de esta sección.
 
 El enunciado dice que no debería haber ambigüedades y que, si las hay, se escriban las suposiciones. Estas son las que hemos encontrado y lo que se ha decidido:
 
@@ -131,5 +131,5 @@ El enunciado dice que no debería haber ambigüedades y que, si las hay, se escr
 6. **Tipos numéricos:** nota, renta y distancia son `BigDecimal` para comparar los límites exactos (8,5, 30.000…) sin los errores de redondeo de `double`; discapacidad y hermanos son enteros.
 7. **Excepciones propias y comprobadas:** `DatosEstudianteInvalidosException` para el dominio. En la consola, también se usan excepciones para controlar el flujo: número con formato incorrecto (`FormatoNumeroInvalidoException`) y fin de la entrada (`FinDeEntradaException`).
 8. **Formato en consola:** se acepta coma o punto decimal (`8,45` o `8.45`) y no se admiten separadores de miles. `salir` en la nota media termina la aplicación.
-9. **Pruebas:** este paso no incluye pruebas (las diseñan y programan otras parejas). Por eso la regla de JaCoCo del 80 % de líneas está con `haltOnFailure=false`. Óscar y Carla la pondrán a `true` en el paso 3.
-   - **Actualización del paso 3 (`1.0.1`):** ya hay 195 pruebas JUnit en `src/test/java` (Each Use, pairwise, cobertura de decisiones y MC/DC del documento del paso 2, más la consola) y la regla está con `haltOnFailure=true`: `mvn verify` falla si la cobertura de líneas baja del 80 %. Los resultados están en la página [Informes de pruebas](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/wiki/Informes-de-pruebas) de la wiki.
+9. **Pruebas:** el paso 1 (`1.0.0`) no incluía pruebas, porque las diseñan y programan otras parejas, y por eso la regla de JaCoCo del 80 % de líneas estaba con `haltOnFailure=false`.
+   - **Paso 3 (`1.0.1`):** ya hay 203 pruebas JUnit en `src/test/java` (Each Use, pairwise, cobertura de decisiones y MC/DC del documento del paso 2, más la consola) y la regla está con `haltOnFailure=true`: `mvn verify` falla si la cobertura de líneas baja del 80 %. Los resultados están en la página [Informes de pruebas](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/wiki/Informes-de-pruebas) de la wiki.

@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.math.BigDecimal;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -73,15 +73,20 @@ class ConversorNumerosTest {
         assertEquals("el número de hermanos", e.getCampo());
     }
 
-    @Test
+    @ParameterizedTest(name = "{0}: texto nulo")
     @DisplayName("A3: un texto nulo se trata como vacío en los dos métodos")
-    void textoNulo() {
-        FormatoNumeroInvalidoException decimal = assertThrows(FormatoNumeroInvalidoException.class,
-                () -> conversor.aDecimal("la distancia", null));
-        FormatoNumeroInvalidoException entero = assertThrows(FormatoNumeroInvalidoException.class,
-                () -> conversor.aEntero("el grado de discapacidad", null));
+    @CsvSource(delimiter = ';', textBlock = """
+            aDecimal; la distancia
+            aEntero;  el grado de discapacidad
+            """)
+    void textoNulo(String metodo, String campo) {
+        Executable conversion = "aDecimal".equals(metodo)
+                ? () -> conversor.aDecimal(campo, null)
+                : () -> conversor.aEntero(campo, null);
 
-        assertEquals("«» no es un valor válido para la distancia", decimal.getMessage());
-        assertEquals("«» no es un valor válido para el grado de discapacidad", entero.getMessage());
+        FormatoNumeroInvalidoException e = assertThrows(FormatoNumeroInvalidoException.class, conversion);
+
+        assertEquals("«» no es un valor válido para " + campo, e.getMessage());
+        assertEquals(campo, e.getCampo());
     }
 }

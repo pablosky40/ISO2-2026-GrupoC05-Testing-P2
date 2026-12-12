@@ -14,6 +14,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import es.uclm.iso2.becas.dominio.AsignadorBecaPorReglas;
 import es.uclm.iso2.becas.presentacion.ConversorNumeros;
@@ -142,17 +143,16 @@ class AplicacionBecasTest {
         assertEquals(List.of("Beca asignada: Beca de Familia Numerosa (Exención total de tasas)"), salida.lineas);
     }
 
-    @Test
+    @ParameterizedTest(name = "{0} nula")
     @DisplayName("El constructor no admite dependencias nulas")
-    void dependenciasObligatorias() {
-        EntradaDatos entrada = new EntradaPreparada();
-        SalidaDatos salida = new SalidaGrabada();
-        AsignadorBecaPorReglas asignador = new AsignadorBecaPorReglas();
-        ConversorNumeros conversor = new ConversorNumeros();
+    @ValueSource(strings = {"entrada", "salida", "asignador", "conversor"})
+    void dependenciasObligatorias(String nula) {
+        EntradaDatos entrada = "entrada".equals(nula) ? null : new EntradaPreparada();
+        SalidaDatos salida = "salida".equals(nula) ? null : new SalidaGrabada();
+        AsignadorBecaPorReglas asignador = "asignador".equals(nula) ? null : new AsignadorBecaPorReglas();
+        ConversorNumeros conversor = "conversor".equals(nula) ? null : new ConversorNumeros();
 
-        assertThrows(NullPointerException.class, () -> new AplicacionBecas(null, salida, asignador, conversor));
-        assertThrows(NullPointerException.class, () -> new AplicacionBecas(entrada, null, asignador, conversor));
-        assertThrows(NullPointerException.class, () -> new AplicacionBecas(entrada, salida, null, conversor));
-        assertThrows(NullPointerException.class, () -> new AplicacionBecas(entrada, salida, asignador, null));
+        // Objects.requireNonNull sin mensaje: solo se comprueba el tipo de la excepción.
+        assertThrows(NullPointerException.class, () -> new AplicacionBecas(entrada, salida, asignador, conversor));
     }
 }

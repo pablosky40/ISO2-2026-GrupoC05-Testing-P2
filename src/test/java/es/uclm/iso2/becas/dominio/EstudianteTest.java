@@ -49,12 +49,17 @@ class EstudianteTest {
         assertEquals(hermanos, estudiante.getNumeroHermanos());
     }
 
-    @Test
+    @ParameterizedTest(name = "{0}")
     @DisplayName("TipoBeca: cada beca tiene el nombre y la prestación del enunciado")
-    void tipoBecaDescribeLaPrestacion() {
-        assertEquals("Beca de Excelencia", TipoBeca.EXCELENCIA.getNombre());
-        assertEquals("Exención total de tasas y dotación de 1.000 €", TipoBeca.EXCELENCIA.getPrestacion());
-        assertEquals("Sin beca", TipoBeca.NINGUNA.getNombre());
-        assertEquals("No cumple los requisitos de ninguna beca", TipoBeca.NINGUNA.getPrestacion());
+    @CsvSource(delimiter = ';', textBlock = """
+            EXCELENCIA;       Beca de Excelencia;       Exención total de tasas y dotación de 1.000 €
+            RESIDENCIA;       Beca de Residencia;       Exención total de tasas y ayuda de alojamiento
+            INCLUSION;        Beca de Inclusión;        Exención total de tasas y dotación de apoyo tecnológico
+            FAMILIA_NUMEROSA; Beca de Familia Numerosa; Exención total de tasas
+            NINGUNA;          Sin beca;                 No cumple los requisitos de ninguna beca
+            """)
+    void tipoBecaDescribeLaPrestacion(TipoBeca beca, String nombre, String prestacion) {
+        assertEquals(nombre, beca.getNombre());
+        assertEquals(prestacion, beca.getPrestacion());
     }
 }
