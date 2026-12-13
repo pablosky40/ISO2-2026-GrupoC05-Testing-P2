@@ -6,7 +6,7 @@
 
     <groupId>es.uclm.iso2</groupId>
     <artifactId>ISO2-2026-GrupoC05-Testing-P2</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
 
     <name>ISO2-2026-GrupoC05-Testing-P2</name>
@@ -103,8 +103,8 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
-                            <!-- Se pondrá a true en el paso 3 (Óscar y Carla), cuando existan las pruebas. -->
-                            <haltOnFailure>false</haltOnFailure>
+                            <!-- Paso 3: con las pruebas ya hechas, la compilación falla si la cobertura de líneas baja del 80 %. -->
+                            <haltOnFailure>true</haltOnFailure>
                             <rules>
                                 <rule>
                                     <element>BUNDLE</element>
